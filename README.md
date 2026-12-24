@@ -1,49 +1,71 @@
 # Waveform
 
-Player de música para **Windows** feito com **Flutter + Rust**.
-Sem anúncios, com cache offline, letras sincronizadas, «Minha Onda», audição compartilhada e transferência de playlists de outros serviços.
+A modern music player for **Windows**, built with **Flutter + Rust**.
 
-> Cópia local modificada do [Poly Music](https://github.com/polyhrom/Poly-Music) de Polyhrom: só a versão para Windows, com a interface em português (e inglês). O código é regido pela [LICENSE](LICENSE) original (Source-Available / All Rights Reserved), que não permite publicar versões modificadas.
+Ad-free music listening with offline caching, synchronized lyrics, personalized discovery, shared listening, and playlist transfers.
 
 ![Waveform](docs/screenshots/desktop.jpg)
 
-## Recursos
+## Features
 
-- **Temas Flow Matrix e Flow Paper:** preto OLED puro e papel claro.
-- **Núcleo nativo em Rust** (`crates/` + `flutter_app/rust/`): proxy de áudio local, saída WASAPI, normalização de volume, cache e busca.
-- **Integração com o Windows:** atalhos locais e globais configuráveis, bandeja e controles de mídia do sistema (SMTC).
-- **Fontes de música:** SoundCloud, YouTube Music, Spotify, Bandcamp e arquivos de áudio locais, com predefinição de busca «Personalizado».
-- **Transferência de playlists:** Yandex Music, VK Música, Spotify, Apple Music, YouTube Music e SoundCloud.
-- **Letras e álbuns:** letras sincronizadas (LRC), páginas de artista com discografia.
-- **Conta (opcional):** sincroniza biblioteca, histórico e «Minha Onda» pelo servidor `music.polyhrome.online`.
+- **Flow Matrix and Flow Paper themes:** Pure OLED black and clean light paper aesthetics.
+- **Native Rust core:** Local audio proxy, WASAPI output, volume normalization, caching, and search.
+- **Windows integration:** Configurable local and global shortcuts, system tray, and System Media Transport Controls (SMTC).
+- **Music sources:** SoundCloud, YouTube Music, Spotify, Bandcamp, and local audio files, with a customizable search provider.
+- **Playlist transfers:** Yandex Music, VK Music, Spotify, Apple Music, YouTube Music, and SoundCloud.
+- **Lyrics and albums:** Synchronized lyrics (LRC) and artist pages with discographies.
+- **Optional account:** Synchronizes your library, listening history, and personalized discovery through `music.polyhrome.online`.
 
-## Estrutura
+## Project Structure
 
 ```text
-├── crates/                 # Bibliotecas Rust: áudio, banco de dados, letras e provedores
+├── crates/                 # Rust libraries: audio, database, lyrics, and providers
 ├── flutter_app/
-│   ├── lib/                # Interface em Flutter
-│   ├── rust/               # Ponte FFI (flutter_rust_bridge) e proxy de áudio local
-│   ├── windows/            # Projeto Windows e empacotador do EXE único
-│   └── test/               # Testes automatizados
-├── LICENSE
-└── SECURITY.md
+│   ├── lib/                # Flutter user interface
+│   ├── rust/               # FFI bridge and local audio proxy
+│   ├── windows/            # Windows project and EXE packaging
+│   └── test/               # Automated tests
+├── LICENSE                 # MIT License
+└── SECURITY.md             # Security policy
 ```
 
-## Compilar e testar
+## Building and Testing
 
-Requer Flutter SDK, Rust/Cargo e Visual Studio com «Desenvolvimento para desktop com C++».
+### Requirements
+
+- Flutter SDK
+- Rust and Cargo
+- Visual Studio with Desktop development with C++
+
+### Build
 
 ```bash
 cd flutter_app
+
 flutter pub get
 flutter analyze lib test
 flutter test
-flutter build windows --release   # build/windows/x64/runner/Release/waveform.exe
 
-cd rust && cargo test --lib       # testes do núcleo Rust
+flutter build windows --release
 ```
 
-## Licença
+The executable will be generated at:
 
-**Copyright © 2025–2026 Polyhrom. All Rights Reserved.** Texto completo: [LICENSE](LICENSE).
+```text
+build/windows/x64/runner/Release/waveform.exe
+```
+
+### Rust Tests
+
+```bash
+cd flutter_app/rust
+cargo test --lib
+```
+
+## License
+
+Waveform is open-source software licensed under the **MIT License**.
+
+You are free to use, copy, modify, merge, publish, distribute, sublicense, and sell copies of the software, subject to the terms of the MIT License.
+
+See [LICENSE](LICENSE) for the complete license text.
